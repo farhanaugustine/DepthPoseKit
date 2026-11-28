@@ -1,0 +1,47 @@
+# Python build and cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+uv.lock
+
+# Web build and dependencies
+node_modules/
+web/dist/
+src/depthposekit/web/
+
+# Local model weights, training runs, datasets, and outputs
+weights/
+runs/
+out/
+data/
+image_dataset/
+extract-*/
+preview-*/
+train-*/
+annotations.json
+
+# Binary checkpoints, arrays, and media files
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.seq
+*.jpg
+*.jpeg
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

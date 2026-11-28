@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77", "nodejs-wheel-binaries>=22.13"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depthposekit"
+version = "0.1.0"
+description = "Metric depth, bounding boxes, and anatomical landmarks from one frozen Depth Pro 2-S video stream"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = [
+    "av>=14.1",
+    "numpy>=1.26",
+    "opencv-python>=4.9",
+    "torch>=2.7",
+    "torchvision>=0.22",
+    "safetensors>=0.5",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+depthpro2 = [
+    "depth-pro-2 @ git+https://github.com/apple-aiml-research/ml-depth-pro-2.git@aa389cbb0b74341664ed663a0966c859905cd6c0",
+]
+apple = [
+    "depth-pro-2 @ git+https://github.com/apple-aiml-research/ml-depth-pro-2.git@aa389cbb0b74341664ed663a0966c859905cd6c0",
+]
+
+[project.scripts]
+depthposekit = "depthposekit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+depthposekit = ["web/*", "web/assets/*"]

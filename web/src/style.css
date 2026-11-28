@@ -1,0 +1,25 @@
+@layer reset, astryx-base, depthposekit;
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+
+@layer depthposekit {
+  .page-header, .actions, .path-field { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
+  .page-header { align-items: start; justify-content: space-between; }
+  .path-field > :first-child { flex: 1; min-width: min(100%, 12rem); }
+  .actions { align-items: center; }
+  .fields, .panes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .panes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
+  .select-label { display: grid; gap: 0.4rem; }
+  .select-label select { font: inherit; padding: 0.5rem 0.75rem; color: inherit; background: transparent; border-radius: 0.45rem; border: thin solid GrayText; }
+  .empty-preview { display: grid; place-content: center; justify-items: center; gap: 0.75rem; min-height: 13rem; border: thin dashed GrayText; border-radius: 0.75rem; text-align: center; padding: 1rem; }
+  video, .annotation-canvas, img { display: block; max-width: 100%; width: 100%; height: auto; border-radius: 0.5rem; }
+  .preview-source { display: none; }
+  .preview-canvas { display: block; width: 100%; height: auto; border-radius: var(--radius-container); }
+  .annotation-canvas { touch-action: none; cursor: crosshair; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0; }
+  .metrics dt { font-size: 0.875rem; }
+  .metrics dd { margin: 0.15rem 0 0; font-weight: 650; font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+  .epoch-plot { position: relative; height: 15rem; min-width: 0; margin: 0; }
+  .table-scroll { overflow-x: auto; }
+  .job-log { overflow: auto; max-height: 15rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8rem; }
+}

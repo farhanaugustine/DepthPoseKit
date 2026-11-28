@@ -1,0 +1,42 @@
+DepthPoseKit Third-Party and Model License Notice
+=================================================
+
+The MIT License in the accompanying LICENSE file applies solely to the
+original source code authored in this repository.
+
+1. No Model Weights Provided
+----------------------------
+No pretrained model weights, checkpoints, or datasets are included in this
+repository or in its release packages.
+
+2. Apple Depth Pro 2 Runtime and Weights
+----------------------------------------
+DepthPoseKit interoperates with Apple's Depth Pro 2 runtime (`ml-depth-pro-2`)
+and Depth Pro 2 pretrained checkpoints (such as `DepthPro2-S` and
+`DepthPro2-focal`), which must be obtained separately from Apple.
+
+Use of Apple's Depth Pro 2 code and model weights is governed by Apple's own
+license agreements, including Apple's noncommercial research model license:
+
+  - Apple code license:
+    https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE
+  - Apple model license:
+    https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE_MODEL
+
+Users are expected to review and adhere to Apple's license terms, including
+all research-use and noncommercial restrictions, attribution notices, and
+terms governing derivative works.
+
+3. Web UI Components (Astryx)
+-----------------------------
+The local web interface adapts Meta's open-source Astryx (`@astryxdesign`)
+`shell-side-nav` template, retaining upstream attribution in
+`web/src/Workspace.jsx`. All `@astryxdesign/*` and npm dependencies remain
+governed by their respective upstream licenses.
+
+4. External Datasets
+--------------------
+No datasets are distributed with DepthPoseKit. Any external datasets used for
+training or evaluation (for example, the Mouse Action Recognition System /
+MARS dataset, published under CC BY-NC 4.0) remain governed by their
+respective licenses and citation requirements.
