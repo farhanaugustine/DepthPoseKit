@@ -11,10 +11,10 @@ DepthPoseKit is a local research application for **metric depth**, **object boun
 | Requirement | Recommended | Notes |
 | --- | --- | --- |
 | **GPU** | NVIDIA GPU with CUDA 12.x (8 GB+ VRAM) | Auto-selected via `--device auto` (`cuda:0`). Runs Apple's frozen backbone in `bfloat16` on GPUs with BF16 support (RTX 30/40/50, A100, H100) and automatically falls back to `float32` on older CUDA GPUs. CPU and Apple Silicon (`--device mps`) also work, though slower. |
-| **Operating System** | Linux or Windows 10/11 (macOS also supported) | Tested with local loopback web UI (`127.0.0.1`). |
+| **Operating System** | Linux or Windows 10/11 (macOS also supported) | Browser UI runs locally at `http://127.0.0.1:8766`. |
 | **Python** | 3.11 or newer | Use a fresh virtual environment (`venv` or `conda`). |
 | **Git** | Any recent version | Required by `pip` when installing the `[depthpro2]` extra (`ml-depth-pro-2` from GitHub). |
-| **Node.js / npm** | Handled automatically during `pip install` | `pyproject.toml` pulls `nodejs-wheel-binaries` (`>= 22.13`) automatically when building from source, so you do **not** need to pre-install Node.js or run `npm` manually. |
+| **Node.js / npm** | Installed automatically during `pip install` | No manual Node.js or `npm` installation required; handled automatically via `nodejs-wheel-binaries`. |
 | **Tkinter** | Optional (`python3-tk` on Debian/Ubuntu) | Used only for the native **Browse** file-picker button in the browser app; you can always paste local paths directly. |
 
 ---
@@ -56,7 +56,7 @@ python -m pip install --upgrade pip
 
 *(Conda alternative on Linux/Windows: `conda create -n depthposekit python=3.11 -y && conda activate depthposekit`.)*
 
-### 3. Install CUDA-enabled PyTorch first (NVIDIA GPUs — important!)
+### 3. Install CUDA-enabled PyTorch first (NVIDIA GPUs)
 
 On **Windows and Linux with an NVIDIA GPU**, install PyTorch (`>= 2.7`) and `torchvision` (`>= 0.22`) from the official PyTorch CUDA wheel index **before** installing DepthPoseKit. On Windows especially, skipping this step causes `pip` to install CPU-only PyTorch from PyPI. *(On macOS / Apple Silicon, skip Step 3 and go straight to Step 4.)*
 
@@ -84,7 +84,7 @@ You should see `CUDA available: True` and your GPU name.
 
 ### 4. Install DepthPoseKit and the upstream Depth Pro 2 runtime
 
-No separate Node.js installation is required — `pip` automatically fetches `nodejs-wheel-binaries` (`>= 22.13`) into its isolated build environment and compiles the browser UI during installation. The `[depthpro2]` extra installs Apple's upstream `ml-depth-pro-2` runtime at its tested commit on **Windows, Linux, and macOS** *(the legacy `[apple]` alias is also supported)*:
+No separate Node.js installation is required — `pip` installs `nodejs-wheel-binaries` (`>= 22.13`) during setup and compiles the browser UI automatically. The `[depthpro2]` extra installs Apple's upstream `ml-depth-pro-2` runtime on **Windows, Linux, and macOS**:
 
 ```sh
 git clone https://github.com/farhanaugustine/DepthPoseKit.git
@@ -92,8 +92,6 @@ cd DepthPoseKit
 
 python -m pip install ".[depthpro2]"
 ```
-
-*(If you prefer to build with your own system Node.js 22.13+ and `--no-build-isolation`, run `npm --prefix web ci && npm --prefix web run build` first.)*
 
 > **Verify CUDA was preserved:** Run the check below after installation to confirm `depthposekit`, `depth_pro_2`, and CUDA PyTorch all import cleanly together:
 >
@@ -107,7 +105,7 @@ python -m pip install ".[depthpro2]"
 
 ## Download Apple's Base Depth Weights
 
-DepthPoseKit uses Apple's official Depth Pro 2-S backbone (and optional focal-length estimator). Download them directly from Hugging Face into a local `weights/` folder (ignored by Git):
+DepthPoseKit uses Apple's official Depth Pro 2-S backbone (and optional focal-length estimator). Download them directly from Hugging Face into a local `weights/` folder:
 
 1. **Depth Pro 2-S checkpoint:** [huggingface.co/apple/DepthPro2-S](https://huggingface.co/apple/DepthPro2-S) (save as e.g. `weights/apple-s.safetensors`)
 2. **Focal length estimator (optional):** [huggingface.co/apple/DepthPro2-focal](https://huggingface.co/apple/DepthPro2-focal) (save as e.g. `weights/apple-focal.safetensors`) — if you already know your camera's calibrated focal length in pixels, you can pass `--focal-px <value>` instead of downloading the focal estimator.
@@ -133,7 +131,7 @@ depthposekit app
 3. **Annotate:** Choose a split, draw a box around each animal/object, and click landmarks in the displayed order (skip invisible landmarks). Saving an empty frame marks an explicit negative; unlabeled frames are skipped during training. You can also point directly at an existing image folder with optional `train/`, `val/`, and `test/` subdirectories.
 4. **Fine-tune (on your GPU):** Select your `project.json`, annotated dataset directory, and local Apple Depth Pro 2-S weights. Optionally provide a starting geometry checkpoint (matching landmark names transfer their channels even if your schema changes). Leave **Device** as `auto` (uses `cuda:0`) or enter a specific GPU such as `cuda:1`. Only the lightweight box proposal and crop refiner heads are optimized; Apple's encoder and depth decoder stay frozen. If you also configure focal weights or a calibrated focal length in **Inference → Model setup**, the best checkpoint is packaged automatically for single-file inference.
 5. **Results:** Load a training run folder to inspect loss curves, validation box/pose AP curves, per-landmark pixel error diagnostics, and held-out test metrics.
-6. **Inference & Preview:** Select a packaged single-file inference checkpoint (or configure separate geometry + Apple S + focal weights in **Model setup**) and run on **One video** or **Folder export**. Open **Preview** to switch overlays (`pose`, `depth`, `combined`), change palettes, adjust opacity, and tune the **Depth color window** in meters (new previews cover at least 2–5 m; click **Full preview range** or **Expand preview to cover 2–5 m** on older exports).
+6. **Inference & Preview:** Select a packaged single-file inference checkpoint (or configure separate geometry + Apple S + focal weights in **Model setup**) and run on **One video** or **Folder export**. Open **Preview** to switch overlays (`pose`, `depth`, `combined`), change palettes, adjust opacity, and tune the **Depth color window** in meters (interactive previews cover at least 2–5 m by default; click **Full preview range** to inspect the full playback window).
 
 Use **Save project** / **Load project** from any page to persist and restore your anatomical schema and workspace paths.
 
@@ -262,6 +260,6 @@ npm --prefix web run build
 
 - **DepthPoseKit original source code:** Released under the [MIT License](LICENSE). See [NOTICE](NOTICE) for model-use and third-party terms.
 - **No model weights provided:** Users are expected to obtain Apple's Depth Pro 2 weights separately and adhere to Apple's research license terms.
-- **Web UI shell:** Adapted from Meta's open-source Astryx (`@astryxdesign`) `shell-side-nav` template, retaining upstream attribution in `web/src/Workspace.jsx`; Astryx packages remain under their own licenses.
+- **Web UI shell:** Adapted from Meta's open-source Astryx (`@astryxdesign`) `shell-side-nav` template; Astryx packages remain under their own licenses.
 - **Apple Depth Pro 2:** Upstream runtime and model weights are obtained separately from Apple and governed by [Apple's code license](https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE) and [Apple's noncommercial research model license](https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE_MODEL).
 - **MARS dataset reference:** Segalin et al., *The Mouse Action Recognition System (MARS)* ([MARS dataset](https://neuroethology.github.io/MARS/dataset.html), CC BY-NC 4.0).
